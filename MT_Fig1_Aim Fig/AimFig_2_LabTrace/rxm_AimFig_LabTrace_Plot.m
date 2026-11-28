@@ -18,11 +18,12 @@ clearvars -except nt t_exp sp
 
 
 % Numerical reconstruction data.
-load XNodes_sp8_NoBoundStokeslet.mat;  %XNodes_sp8_BoundBlakelet_H0.2.mat; %
+%load XNodes_sp8_NoBoundStokeslet.mat;  %XNodes_sp8_BoundBlakelet_H0.2.mat; %
+load XNodes_sp8_NoBoundStokeslet_MyCodeV7.mat;
 X = Xs(Nhh+1:Nhh+Ns,:); 
 Y = Xs(2*Nhh+Ns+1:2*Nhh+2*Ns,:); 
 Z = Xs(3*Nhh+2*Ns+1:3*Nhh+3*Ns,:);
-t_dim = t_nd/(2*pi)/Freq_WF;
+%t_dim = t_nd/(2*pi)/Freq_WF;
 nt_fine=size(X,2); 
 ns=size(X,1);
 head_tangent=head_tangent';
@@ -38,13 +39,15 @@ end
 % Flagellum poition:
 s_inp = linspace(0,1,ns);
 [Tcoarse,Scoarse] = meshgrid(t_exp,s_inp); % query points for experimental coarse-time sperm tail coordinates.
-[Tfine,Sfine] = meshgrid(t_dim,s_inp); % numerical fine-time sperm tail coordinates.
+%[Tfine,Sfine] = meshgrid(t_dim,s_inp); % numerical fine-time sperm tail coordinates.
+[Tfine,Sfine] = meshgrid(tRange,s_inp) ; 
 X = interp2(Tfine,Sfine,X,Tcoarse,Scoarse,'spline'); 
 Y = interp2(Tfine,Sfine,Y,Tcoarse,Scoarse,'spline');
 Z = interp2(Tfine,Sfine,Z,Tcoarse,Scoarse,'spline'); 
 % Head orientation:
 [Tcoarse,Scoarse] = meshgrid(t_exp,[1 2 3]) ;
-[Tfine,Sfine] = meshgrid(t_dim,[1 2 3]) ; 
+%[Tfine,Sfine] = meshgrid(t_dim,[1 2 3]) ; 
+[Tfine,Sfine] = meshgrid(tRange,[1 2 3]) ; 
 head_tangent = interp2(Tfine,Sfine,head_tangent,Tcoarse,Scoarse,'spline');             
 head_normal  = interp2(Tfine,Sfine,head_normal,Tcoarse,Scoarse,'spline');             
 head_binormal = interp2(Tfine,Sfine,head_binormal,Tcoarse,Scoarse,'spline');  
